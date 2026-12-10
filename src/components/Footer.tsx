@@ -18,20 +18,12 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-6">
             <div className="flex items-center gap-3">
-              <div className="bg-white/95 p-1.5 rounded-sm">
+              <div className="bg-white px-3 py-2 rounded-sm">
                 <img
-                  src="/images/alnasr-logo.png"
+                  src="/images/alnasr-logo-lightbg.png"
                   alt="AL NASR General Contracting"
-                  className="h-10 w-auto object-contain"
+                  className="h-14 w-auto object-contain"
                 />
-              </div>
-              <div>
-                <div className="font-display text-base font-extrabold tracking-tight text-white">
-                  {t(COMPANY.brandName)}
-                </div>
-                <div className="font-mono text-[10px] tracking-[0.16em] text-steel uppercase">
-                  {t(COMPANY.subTitle)}
-                </div>
               </div>
             </div>
 

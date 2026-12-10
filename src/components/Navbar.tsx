@@ -27,16 +27,18 @@ export function Navbar() {
           <img
             src="/images/alnasr-logo.png"
             alt="AL NASR General Contracting"
-            className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+            className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
           />
-          <div className="hidden sm:block leading-tight">
-            <div className="font-display text-sm font-extrabold tracking-tight text-navy">
-              {t(COMPANY.brandName)}
+          {lang === "ar" && (
+            <div className="hidden sm:block leading-tight">
+              <div className="font-display text-sm font-extrabold tracking-tight text-navy">
+                {t(COMPANY.brandName)}
+              </div>
+              <div className="font-mono text-[10px] font-semibold text-crimson">
+                {t(COMPANY.subTitle)}
+              </div>
             </div>
-            <div className="font-mono text-[10px] font-semibold tracking-[0.16em] text-crimson uppercase">
-              {t(COMPANY.subTitle)}
-            </div>
-          </div>
+          )}
         </Link>
 
         {/* Desktop Nav */}

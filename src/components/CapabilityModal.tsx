@@ -32,7 +32,7 @@ export function CapabilityModal() {
       <div className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-stone-line bg-white shadow-2xl">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-stone-line bg-white px-6 py-4">
           <div className="flex items-center gap-3">
-            <img src="/images/alnasr-logo.png" alt="AL NASR" className="h-9 w-auto object-contain" />
+            <img src="/images/alnasr-logo.png" alt="AL NASR" className="h-12 w-auto object-contain" />
             <div>
               <h2 id="cap-modal-title" className="text-base font-bold text-navy">
                 {t({ en: "Corporate Capability Statement & Credentials", ar: "بيان القدرات المؤسسية والاعتمادات الرسمية" })}
