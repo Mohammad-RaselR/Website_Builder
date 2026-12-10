@@ -20,7 +20,7 @@ export default function EventsPage() {
     },
     {
       q: { en: "Can procurement teams schedule private capability briefings in Baysh or online?", ar: "هل يمكن حجز جلسة تعريفية خاصة لفرق المشتريات؟" },
-      a: { en: "Yes, contact +966 50 299 1751 or email helaluddin97@gmail.com to arrange an in-person yard walkthrough or virtual briefing.", ar: "نعم، يمكنكم التواصل عبر الهاتف أو البريد لترتيب زيارة ميدانية أو جلسة تعريفية عن بُعد." },
+      a: { en: "Yes, contact +966 50 299 1751 or email info.helal@alnasrcont.com to arrange an in-person yard walkthrough or virtual briefing.", ar: "نعم، يمكنكم التواصل عبر الهاتف أو البريد لترتيب زيارة ميدانية أو جلسة تعريفية عن بُعد." },
     },
   ];
 

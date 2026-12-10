@@ -31,7 +31,7 @@ export const COMPANY = {
   phoneDisplay: "+966 50 299 1751",
   phoneRaw: "966502991751",
   telOffice: "+966 17 342 0000",
-  email: "helaluddin97@gmail.com",
+  email: "info.helal@alnasrcont.com",
   whatsappUrl: "https://wa.me/966502991751",
   address: {
     en: "Post Box 87311, Al Khaldiyah Dist., Baysh – Jizan 87311, Kingdom of Saudi Arabia",
@@ -213,8 +213,8 @@ export const COMPANY = {
         ar: "كيف يمكننا طلب عرض سعر (RFQ) أو استلام ملف التأهيل المسبق والمستندات الرسمية؟",
       },
       a: {
-        en: "Submit your project scope via our RFQ page, call +966 50 299 1751, or email helaluddin97@gmail.com. You can also download our complete 31-page Company Profile PDF (containing our ZATCA VAT, CR, and Jazan Chamber certificates) directly from the footer.",
-        ar: "يمكنكم إرسال نطاق العمل عبر صفحة طلب عرض السعر، أو الاتصال على ‎+966 50 299 1751، أو مراسلة helaluddin97@gmail.com، كما يمكنكم تنزيل الملف التعريفي الكامل (PDF) المتضمن جميع السجلات والشهادات الرسمية مباشرة من الموقع.",
+        en: "Submit your project scope via our RFQ page, call +966 50 299 1751, or email info.helal@alnasrcont.com. You can also download our complete 31-page Company Profile PDF (containing our ZATCA VAT, CR, and Jazan Chamber certificates) directly from the footer.",
+        ar: "يمكنكم إرسال نطاق العمل عبر صفحة طلب عرض السعر، أو الاتصال على ‎+966 50 299 1751، أو مراسلة info.helal@alnasrcont.com، كما يمكنكم تنزيل الملف التعريفي الكامل (PDF) المتضمن جميع السجلات والشهادات الرسمية مباشرة من الموقع.",
       },
     },
   ],
