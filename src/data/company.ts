@@ -34,18 +34,24 @@ export const COMPANY = {
   email: "info.helal@alnasrcont.com",
   whatsappUrl: "https://wa.me/966502991751",
   address: {
-    en: "Post Box 87311, Al Khaldiyah Dist., Baysh – Jizan 87311, Kingdom of Saudi Arabia",
-    ar: "ص.ب 87311، حي الخالدية، بيش – جازان 87311، المملكة العربية السعودية",
+    en: "Jeddah Street (Road 274), Al Dana District, Al Jubail 35514, Eastern Province, Kingdom of Saudi Arabia",
+    ar: "شارع جدة (طريق 274)، حي الدانة، الجبيل 35514، المنطقة الشرقية، المملكة العربية السعودية",
+  },
+  branchAddress: {
+    en: "Al Khaldiyah Dist., P.O. Box 87311, Baysh – Jizan 87311, Kingdom of Saudi Arabia",
+    ar: "حي الخالدية، ص.ب 87311، بيش – جازان 87311، المملكة العربية السعودية",
   },
   shortLocation: {
-    en: "Baysh, Jizan · KSA",
-    ar: "بيش، جازان · السعودية",
+    en: "Al Dana, Al Jubail 35514 · KSA",
+    ar: "الدانة، الجبيل 35514 · السعودية",
   },
   serviceCorridor: {
-    en: "Baysh · Al-Darb · Al-Shuqaiq · Al-Haqw · Al-Reeth · Jazan & Kingdom-wide",
-    ar: "بيش · الدرب · الشقيق · الحقو · الريث · جازان وكافة أنحاء المملكة",
+    en: "Al Jubail · Eastern Province · Baysh · Jazan & Kingdom-wide",
+    ar: "الجبيل · المنطقة الشرقية · بيش · جازان وكافة أنحاء المملكة",
   },
-  mapUrl: "https://maps.google.com/?q=Baysh+Jizan+Saudi+Arabia",
+  mapUrl: "https://www.google.com/maps?q=27.0130908,49.6537051&z=17&hl=en",
+  mapEmbedUrl: "https://maps.google.com/maps?q=27.0130908,49.6537051&z=17&output=embed",
+  coordinates: "27.0130908, 49.6537051",
   officeHours: {
     weekdays: { en: "Sun — Thu", ar: "الأحد — الخميس" },
     hours: "08:00 — 17:00 KSA (GMT+3)",
@@ -203,8 +209,8 @@ export const COMPANY = {
         ar: "أين يقع المقر الرئيسي لمؤسسة النصر وما هي المناطق التي تغطيها؟",
       },
       a: {
-        en: "Our head office is in Baysh, Jizan (Al Khaldiyah District, P.O. Box 87311), actively serving Baysh, Jazan, Al-Darb, Al-Shuqaiq, Al-Haqw, Al-Reeth, and industrial, petrochemical, and power projects across the Kingdom of Saudi Arabia.",
-        ar: "يقع مقرنا الرئيسي في بيش – منطقة جازان (حي الخالدية، ص.ب 87311)، ونغطي بيش وجازان والدرب والشقيق والحقو والريث إلى جانب المشاريع الصناعية والبتروكيماوية والطاقة في مختلف مناطق المملكة.",
+        en: "Our company headquarters is located on Jeddah Street (Road 274), Al Dana District, Al Jubail 35514 (Eastern Province), alongside our registered Jazan branch in Baysh (P.O. Box 87311), serving oil & gas, petrochemical, power, and civil projects across the Kingdom of Saudi Arabia.",
+        ar: "يقع مقرنا الرئيسي في شارع جدة (طريق 274)، حي الدانة، الجبيل 35514 (المنطقة الشرقية)، إلى جانب فرعنا المسجل في بيش – جازان (ص.ب 87311)، لخدمة مشاريع النفط والغاز والبتروكيماويات والطاقة والبنية التحتية في مختلف مناطق المملكة.",
       },
     },
     {

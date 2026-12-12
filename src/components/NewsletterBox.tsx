@@ -40,7 +40,7 @@ export function NewsletterBox() {
           </h2>
           <p className="text-sm text-slate-300">
             {t({
-              en: "Project briefings, HSE practices, fleet availability, and Jazan corridor updates — tailored for procurement and project engineers.",
+              en: "Project briefings, HSE practices, fleet availability, and Al Jubail & Kingdom-wide industrial updates — tailored for procurement and project engineers.",
               ar: "ملخصات مشاريع، إرشادات سلامة، وجاهزية أسطول المعدات — لمديري المشتريات ومهندسي المشاريع.",
             })}
           </p>

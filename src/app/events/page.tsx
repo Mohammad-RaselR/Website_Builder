@@ -16,10 +16,10 @@ export default function EventsPage() {
   const eventFaqs = [
     {
       q: { en: "How do I request a one-on-one meeting at an upcoming briefing?", ar: "كيف أطلب اجتماعاً ثنائياً خلال فعالية قادمة؟" },
-      a: { en: "Open any event page and submit the RSVP / Meeting Request form. Our Baysh commercial desk confirms timeslots within one business day.", ar: "افتح صفحة الفعالية وأرسل نموذج حجز الاجتماع، وسيؤكد مكتبنا الموعد خلال يوم عمل." },
+      a: { en: "Open any event page and submit the RSVP / Meeting Request form. Our Al Jubail commercial desk confirms timeslots within one business day.", ar: "افتح صفحة الفعالية وأرسل نموذج حجز الاجتماع، وسيؤكد مكتبنا الموعد خلال يوم عمل." },
     },
     {
-      q: { en: "Can procurement teams schedule private capability briefings in Baysh or online?", ar: "هل يمكن حجز جلسة تعريفية خاصة لفرق المشتريات؟" },
+      q: { en: "Can procurement teams schedule private capability briefings in Al Jubail or online?", ar: "هل يمكن حجز جلسة تعريفية خاصة لفرق المشتريات بالجبيل أو عن بُعد؟" },
       a: { en: "Yes, contact +966 50 299 1751 or email info.helal@alnasrcont.com to arrange an in-person yard walkthrough or virtual briefing.", ar: "نعم، يمكنكم التواصل عبر الهاتف أو البريد لترتيب زيارة ميدانية أو جلسة تعريفية عن بُعد." },
     },
   ];
@@ -40,7 +40,7 @@ export default function EventsPage() {
           </h1>
           <p className="max-w-2xl text-base text-slate-300">
             {t({
-              en: "Vendor briefings, HSE safety workshops, and trade qualification drives across Baysh, Jazan, and Saudi industrial corridors.",
+              en: "Vendor briefings, HSE safety workshops, and trade qualification drives across Al Jubail, Jazan, and Saudi industrial corridors.",
               ar: "جلسات تأهيل الموردين، ورش السلامة المهنية، وحملات الاختبار والتوظيف الفني في بيش وجازان.",
             })}
           </p>

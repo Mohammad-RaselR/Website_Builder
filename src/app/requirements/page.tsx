@@ -81,8 +81,8 @@ export default function RequirementsPage() {
           </h1>
           <p className="max-w-2xl text-base sm:text-lg text-slate-200 leading-relaxed">
             {t({
-              en: "Live site trade openings across Baysh, Jazan, and Al-Shuqaiq industrial packages. TUV & Aramco approved positions with GOSI, KSA medical insurance, food, and accommodation.",
-              ar: "شواغر ميدانية فورية في مشاريع بيش وجازان والشقيق، بتغطية كاملة بالتأمينات الاجتماعية والتأمين الطبي والسكن والإعاشة.",
+              en: "Live site trade openings across Al Jubail, Eastern Province, Jazan, and Al-Shuqaiq industrial packages. TUV & Aramco approved positions with GOSI, KSA medical insurance, food, and accommodation.",
+              ar: "شواغر ميدانية فورية في مشاريع الجبيل والمنطقة الشرقية وجازان والشقيق، بتغطية كاملة بالتأمينات الاجتماعية والتأمين الطبي والسكن والإعاشة.",
             })}
           </p>
 

@@ -83,8 +83,8 @@ function RfqFormInner() {
                   {t({ en: "Reference Code:", ar: "رقم الطلب المرجعي:" })}{" "}
                   <span className="font-mono text-sm font-bold">{rfqRef}</span> —{" "}
                   {t({
-                    en: "Our Baysh–Jizan commercial team responds within 1 business day. You may also send this RFQ pack directly via Email or WhatsApp below.",
-                    ar: "يتواصل فريقنا التجاري خلال يوم عمل واحد. كما يمكنك إرسال ملخص الطلب مباشرة بالبريد أو واتساب أدناه.",
+                    en: "Our Al Jubail commercial team responds within 1 business day. You may also send this RFQ pack directly via Email or WhatsApp below.",
+                    ar: "يتواصل فريقنا التجاري بالجبيل خلال يوم عمل واحد. كما يمكنك إرسال ملخص الطلب مباشرة بالبريد أو واتساب أدناه.",
                   })}
                 </p>
               </div>
@@ -204,7 +204,7 @@ function RfqFormInner() {
                     name="location"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    placeholder={t({ en: "Site Location (e.g. Baysh / Jazan, KSA) *", ar: "موقع المشروع (مثلاً: بيش / جازان) *" })}
+                    placeholder={t({ en: "Site Location (e.g. Al Jubail / Eastern Province, KSA) *", ar: "موقع المشروع (مثلاً: الجبيل / المنطقة الشرقية) *" })}
                     className="w-full border border-stone-line px-4 py-3 text-navy focus:border-navy focus:outline-none"
                   />
 

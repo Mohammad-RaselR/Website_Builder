@@ -139,8 +139,8 @@ export function Footer() {
               </div>
 
               <div>
-                <div className="font-semibold text-white">{t({ en: "Coverage Corridor", ar: "نطاق التغطية الميدانية" })}</div>
-                <p className="mt-0.5 text-xs text-slate-300">{t(COMPANY.serviceCorridor)}</p>
+                <div className="font-semibold text-white">{t({ en: "Registered Southern Branch", ar: "الفرع الإقليمي (جازان)" })}</div>
+                <p className="mt-0.5 text-xs text-slate-300">{t(COMPANY.branchAddress)}</p>
               </div>
 
               <div className="flex flex-col gap-1.5 pt-1">

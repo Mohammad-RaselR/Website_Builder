@@ -147,14 +147,14 @@ export const EVENTS: IndustryEvent[] = [
     day: "18",
     month: "JAN",
     dateFull: { en: "January 18, 2027 · 10:00 – 14:00 KSA", ar: "18 يناير 2027 · 10:00 – 14:00 بتوقيت السعودية" },
-    location: { en: "Baysh – Jizan Industrial Corridor / Virtual", ar: "بيش – المنطقة الصناعية بجازان / عن بُعد" },
+    location: { en: "Al Jubail (Al Dana, Jeddah St.) / Virtual", ar: "الجبيل (حي الدانة، شارع جدة) / عن بُعد" },
     title: {
       en: "AL NASR Q1 2027 Contractor Capability & Fleet Briefing",
       ar: "اللقاء التعريفي لقدرات مؤسسة النصر وأسطول المعدات للربع الأول 2027",
     },
     summary: {
-      en: "Direct briefing for procurement managers and EPC project engineers covering civil duct-banks, PEB fabrication, TUV/Aramco manpower, and Jazan fleet availability.",
-      ar: "جلسة تعريفية لمديري المشتريات ومهندسي المشاريع حول قدرات الأعمال المدنية وتصنيع PEB والقوى العاملة المعتمدة وتوفر المعدات بجازان.",
+      en: "Direct briefing for procurement managers and EPC project engineers covering civil duct-banks, PEB fabrication, TUV/Aramco manpower, and Eastern & Southern fleet availability.",
+      ar: "جلسة تعريفية لمديري المشتريات ومهندسي المشاريع حول قدرات الأعمال المدنية وتصنيع PEB والقوى العاملة المعتمدة وتوفر المعدات بالشرقية والجنوبية.",
     },
     agenda: [
       { time: "10:00", topic: { en: "Official Commercial Credentials, ZATCA & GOSI Compliance Pack", ar: "عرض السجلات الرسمية والامتثال الضريبي والتأمينات" } },
@@ -168,8 +168,8 @@ export const EVENTS: IndustryEvent[] = [
     type: { en: "HSE Workshop", ar: "ورشة عمل السلامة المهنية" },
     day: "04",
     month: "FEB",
-    dateFull: { en: "February 04, 2027 · Online + Baysh HQ", ar: "04 فبراير 2027 · أونلاين + المقر الرئيسي ببيش" },
-    location: { en: "Baysh HQ & Live Stream", ar: "مقر بيش وبث مباشر" },
+    dateFull: { en: "February 04, 2027 · Online + Al Jubail HQ", ar: "04 فبراير 2027 · أونلاين + المقر الرئيسي بالجبيل" },
+    location: { en: "Al Dana, Al Jubail HQ & Live Stream", ar: "مقر الدانة بالجبيل وبث مباشر" },
     title: {
       en: "8+ Years Zero-Fatality Field Safety & Scaffolding Workshop",
       ar: "ورشة عمل تطبيق معايير السلامة الميدانية والسقالات (8+ سنوات بلا وفيات)",

@@ -86,23 +86,28 @@ export function CtaBanner() {
                 <div className="mt-1 text-xs font-bold text-navy break-all">{COMPANY.email}</div>
               </a>
 
-              <div className="bg-white p-5">
+              <a
+                href={COMPANY.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white p-5 hover:bg-stone transition-colors"
+              >
                 <MapPin className="h-4 w-4 text-steel mb-2" />
                 <div className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
                   {t({ en: "Head Office", ar: "المقر الرئيسي" })}
                 </div>
                 <div className="mt-1 text-sm font-bold text-navy">
-                  {t({ en: "Baysh, Jizan 87311", ar: "بيش، جازان 87311" })}
+                  {t({ en: "Al Dana, Al Jubail 35514", ar: "حي الدانة، الجبيل 35514" })}
                 </div>
-              </div>
+              </a>
 
               <div className="bg-white p-5">
                 <MapPin className="h-4 w-4 text-steel mb-2" />
                 <div className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
-                  {t({ en: "Regional Reach", ar: "النطاق الميداني" })}
+                  {t({ en: "Regional Branch & Reach", ar: "الفرع والنطاق الميداني" })}
                 </div>
                 <div className="mt-1 text-sm font-bold text-navy">
-                  {t({ en: "Jazan & Kingdom-Wide", ar: "جازان وكافة مناطق المملكة" })}
+                  {t({ en: "Baysh–Jizan & KSA-Wide", ar: "بيش–جازان وكافة المملكة" })}
                 </div>
               </div>
             </div>

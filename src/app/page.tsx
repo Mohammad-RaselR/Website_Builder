@@ -93,7 +93,7 @@ export default function HomePage() {
         ar: "سواء احتاج المشروع إلى قوى عاملة معتمدة أو معدات ثقيلة ومولدات أو تنفيذ مدني وكهربائي، تضمن فرقنا المتخصصة حلولاً يومية موثوقة.",
       },
       source: { en: "Operational Promise", ar: "الالتزام التشغيلي" },
-      meta: { en: "Baysh – Jizan & Kingdom-Wide", ar: "بيش – جازان وكافة مناطق المملكة" },
+      meta: { en: "Al Jubail · Jazan & Kingdom-Wide", ar: "الجبيل · جازان وكافة مناطق المملكة" },
     },
     {
       badge: { en: "Zero-Waste Direction", ar: "الاستدامة وتقليل النفايات" },
@@ -128,7 +128,7 @@ export default function HomePage() {
                 </span>
                 <span className="text-white/30">|</span>
                 <span className="font-mono uppercase tracking-wider text-slate-200">
-                  Baysh · Jizan · Saudi Arabia
+                  Al Dana, Al Jubail 35514 · Saudi Arabia
                 </span>
               </div>
 
@@ -281,8 +281,8 @@ export default function HomePage() {
             </h2>
             <p className="text-base leading-relaxed text-ink-muted">
               {t({
-                en: "AL NASR Contracting Est. for General & Contracting Ltd. is established in Baysh, Jizan with a clear dual commitment: executing demanding civil, electro-mechanical, fabrication, equipment rental, and manpower projects while actively reducing carbon footprint and targeting zero site waste.",
-                ar: "تأسست مؤسسة النصر الجديد للمقاولات العامة في بيش – جازان برؤية تجمع بين تنفيذ المشاريع المدنية والكهروميكانيكية وتوريد القوى العاملة والمعدات والمواد الصناعية، وبين الالتزام بتقليل البصمة الكربونية وتحقيق صفر نفايات.",
+                en: "AL NASR Contracting Est. for General & Contracting Ltd. operates from Jeddah Street (Road 274), Al Dana District, Al Jubail 35514 alongside our registered Jazan branch in Baysh — executing demanding civil, electro-mechanical, fabrication, equipment rental, and manpower projects while targeting zero site waste.",
+                ar: "تعمل مؤسسة النصر الجديد للمقاولات العامة انطلاقاً من شارع جدة (طريق 274)، حي الدانة، الجبيل 35514 إلى جانب فرعنا المسجل في بيش – جازان، لتنفيذ المشاريع المدنية والكهروميكانيكية وتوريد القوى العاملة والمعدات والمواد الصناعية مع الالتزام بخفض البصمة الكربونية وتحقيق صفر نفايات.",
               })}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -325,7 +325,7 @@ export default function HomePage() {
                 <span className="font-semibold text-navy">
                   {t({ en: "Primary Divisions · Civil, E&I, PEB, Manpower & Fleet", ar: "الأقسام الرئيسية · مدني، كهرباء، هياكل، قوى عاملة ومعدات" })}
                 </span>
-                <span className="font-mono text-steel">Baysh · Jizan · KSA</span>
+                <span className="font-mono text-steel">Al Jubail · Baysh · KSA</span>
               </div>
             </div>
           </div>
@@ -548,7 +548,7 @@ export default function HomePage() {
             <ul className="space-y-2 pt-2 text-xs text-navy font-medium">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-steel shrink-0" />
-                {t({ en: "Active in Jazan, Baysh, Al-Shuqaiq, Al-Darb & Kingdom-wide", ar: "حضور ميداني في جازان وبيش والشقيق والدرب وكافة المناطق" })}
+                {t({ en: "Active in Al Jubail, Eastern Province, Baysh, Jazan & Kingdom-wide", ar: "حضور ميداني في الجبيل والمنطقة الشرقية وبيش وجازان وكافة المناطق" })}
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-steel shrink-0" />
@@ -881,8 +881,8 @@ export default function HomePage() {
             </div>
             <div className="bg-stone-warm p-5 text-center">
               <Users className="h-5 w-5 text-steel mx-auto mb-2" />
-              <div className="font-display text-xl font-extrabold text-navy">Baysh</div>
-              <div className="text-[11px] text-ink-muted">{t({ en: "Jizan & KSA Sites", ar: "جازان والمملكة" })}</div>
+              <div className="font-display text-xl font-extrabold text-navy">Al Jubail</div>
+              <div className="text-[11px] text-ink-muted">{t({ en: "& KSA-Wide Sites", ar: "ومواقع المملكة" })}</div>
             </div>
           </div>
         </div>

@@ -75,6 +75,9 @@ export function CapabilityModal() {
                 {t({ en: "Head Office", ar: "المقر الرئيسي" })}
               </div>
               <div className="mt-1 text-sm font-semibold text-navy">{t(COMPANY.address)}</div>
+              <div className="mt-1 text-[11px] text-ink-muted">
+                {t({ en: "Branch:", ar: "الفرع:" })} {t(COMPANY.branchAddress)}
+              </div>
             </div>
             <div>
               <div className="text-[11px] font-mono uppercase tracking-wider text-ink-subtle">

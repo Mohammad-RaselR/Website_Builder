@@ -105,7 +105,7 @@ export default function CareersPage() {
               {
                 icon: CheckCircle2,
                 title: { en: "Skill & Certification Growth", ar: "التطوير والاعتماد الفني" },
-                desc: { en: "TUV, Aramco, scaffolding, E&I, and leadership pathways across Baysh, Jazan, and Kingdom-wide operations.", ar: "فرص التدرج والاعتمادات الفنية في مشاريع بيش وجازان وكافة أنحاء المملكة." },
+                desc: { en: "TUV, Aramco, scaffolding, E&I, and leadership pathways across Al Jubail, Baysh–Jazan, and Kingdom-wide operations.", ar: "فرص التدرج والاعتمادات الفنية في مشاريع الجبيل وبيش وجازان وكافة أنحاء المملكة." },
               },
             ].map((item) => {
               const Icon = item.icon;

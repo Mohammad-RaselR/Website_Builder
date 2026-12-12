@@ -34,7 +34,7 @@ const ibmArabic = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: "AL NASR General Contracting — Civil, E&I, Manpower & Equipment | Saudi Arabia",
   description:
-    "AL NASR Contracting Est. for General & Contracting Ltd. — Baysh, Jizan, Saudi Arabia. Delivering TUV/Aramco manpower, heavy equipment rental, industrial material supply, civil engineering, PEB fabrication, E&I, and turnkey industrial support with 8+ years zero fatalities.",
+    "AL NASR Contracting Est. for General & Contracting Ltd. — Jeddah Street (Road 274), Al Dana District, Al Jubail 35514, Saudi Arabia. Delivering TUV/Aramco manpower, heavy equipment rental, industrial material supply, civil engineering, PEB fabrication, E&I, and turnkey industrial support with 8+ years zero fatalities.",
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",

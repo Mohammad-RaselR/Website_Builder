@@ -31,8 +31,8 @@ export default function AboutPage() {
           </h1>
           <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
             {t({
-              en: "Established in Baysh, Jizan with an aim to reduce carbon footprint and achieve zero waste, AL NASR delivers integrated civil, E&I, PEB fabrication, manpower, heavy equipment rental, and material supply across Saudi Arabia.",
-              ar: "تأسست في بيش – جازان بهدف تقليل البصمة الكربونية وتحقيق صفر نفايات، وتقدم خدمات متكاملة في المقاولات المدنية والكهرباء والأجهزة وتصنيع PEB والقوى العاملة وتأجير المعدات وتوريد المواد.",
+              en: "Headquartered on Jeddah Street (Road 274), Al Dana District, Al Jubail 35514 with a registered branch in Baysh, Jizan, AL NASR delivers integrated civil, E&I, PEB fabrication, manpower, heavy equipment rental, and material supply with a zero-waste ethos across Saudi Arabia.",
+              ar: "يقع مقرنا الرئيسي في شارع جدة (طريق 274)، حي الدانة، الجبيل 35514 مع فرع مسجل في بيش – جازان، ونقدم خدمات متكاملة في المقاولات المدنية والكهرباء والأجهزة وتصنيع PEB والقوى العاملة وتأجير المعدات وتوريد المواد في كافة أنحاء المملكة.",
             })}
           </p>
           <div className="flex flex-wrap gap-3 pt-2">

@@ -52,8 +52,8 @@ export default function ContactPage() {
           </h1>
           <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
             {t({
-              en: "Whether you require civil contracting, TUV/Aramco manpower, equipment rental, or industrial material supply, our Baysh–Jizan desk responds promptly.",
-              ar: "سواء كنتم بحاجة لأعمال مقاولات مدنية أو قوى عاملة معتمدة أو تأجير معدات أو توريد مواد، يستجيب مكتبنا في بيش – جازان بسرعة وكفاءة.",
+              en: "Whether you require civil contracting, TUV/Aramco manpower, equipment rental, or industrial material supply, our Al Jubail headquarters desk responds promptly.",
+              ar: "سواء كنتم بحاجة لأعمال مقاولات مدنية أو قوى عاملة معتمدة أو تأجير معدات أو توريد مواد، يستجيب مكتبنا الرئيسي بالجبيل بسرعة وكفاءة.",
             })}
           </p>
           <div className="flex flex-wrap gap-6 pt-2 text-sm font-semibold">
@@ -225,17 +225,31 @@ export default function ContactPage() {
             </div>
 
             <div className="border border-stone-line bg-white p-7 space-y-4">
-              <div className="font-mono text-xs uppercase tracking-wider text-steel font-bold">
-                {t({ en: "Find Us · Head Office", ar: "المقر الرئيسي" })}
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-mono text-xs uppercase tracking-wider text-steel font-bold">
+                  {t({ en: "Find Us · Head Office", ar: "المقر الرئيسي" })}
+                </div>
+                <span className="font-mono text-[10px] text-ink-subtle" dir="ltr">
+                  {COMPANY.coordinates}
+                </span>
               </div>
               <h3 className="font-display text-xl font-bold text-navy">
-                {t({ en: "Baysh, Jizan Province, KSA", ar: "بيش، منطقة جازان، المملكة العربية السعودية" })}
+                {t({ en: "Al Dana District, Al Jubail 35514, KSA", ar: "حي الدانة، الجبيل 35514، المملكة العربية السعودية" })}
               </h3>
               <p className="text-xs text-ink-muted leading-relaxed">{t(COMPANY.address)}</p>
-              <p className="text-xs text-ink-muted">
-                <span className="font-semibold text-navy">{t({ en: "Operating Corridor:", ar: "نطاق التغطية:" })}</span>{" "}
-                {t(COMPANY.serviceCorridor)}
-              </p>
+              <div className="border-t border-stone-line pt-3 text-xs text-ink-muted">
+                <span className="font-semibold text-navy">{t({ en: "Southern Branch (CR Registered):", ar: "الفرع الجنوبي:" })}</span>{" "}
+                {t(COMPANY.branchAddress)}
+              </div>
+              <div className="overflow-hidden border border-stone-line bg-stone-warm">
+                <iframe
+                  title="AL NASR Al Jubail Head Office Map"
+                  src={COMPANY.mapEmbedUrl}
+                  className="h-52 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
               <a
                 href={COMPANY.mapUrl}
                 target="_blank"
@@ -243,7 +257,7 @@ export default function ContactPage() {
                 className="inline-flex items-center gap-2 border border-navy px-4 py-2.5 text-xs font-bold text-navy hover:bg-navy hover:text-white transition-colors"
               >
                 <MapPin className="h-3.5 w-3.5" />
-                {t({ en: "Get Directions on Maps", ar: "عرض الموقع على الخريطة" })}
+                {t({ en: "Get Directions on Google Maps", ar: "عرض الموقع على خرائط جوجل" })}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
