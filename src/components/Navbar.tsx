@@ -13,7 +13,6 @@ export function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [reqOpen, setReqOpen] = useState(false);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -131,53 +130,14 @@ export function Navbar() {
             )}
           </div>
 
-          {/* Requirements & Careers Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setReqOpen(true)}
-            onMouseLeave={() => setReqOpen(false)}
+          <Link
+            href="/capabilities"
+            className={`px-3 py-2 text-sm font-medium transition-colors ${
+              isActive("/capabilities") ? "text-navy font-semibold" : "text-ink-muted hover:text-navy"
+            }`}
           >
-            <Link
-              href="/requirements"
-              className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors ${
-                isActive("/requirements") || isActive("/careers")
-                  ? "text-navy font-semibold"
-                  : "text-ink-muted hover:text-navy"
-              }`}
-            >
-              {t({ en: "Requirements", ar: "الوظائف والاحتياجات" })}
-              <ChevronDown className="h-3.5 w-3.5" />
-            </Link>
-            {reqOpen && (
-              <div className="absolute start-0 top-full w-72 border border-stone-line bg-white p-2 shadow-xl">
-                <Link
-                  href="/requirements"
-                  onClick={() => setReqOpen(false)}
-                  className="block p-3 hover:bg-stone transition-colors"
-                >
-                  <div className="flex items-center gap-2 text-xs font-bold text-navy">
-                    <span className="h-2 w-2 rounded-full bg-crimson" />
-                    {t({ en: "Urgent Manpower Requirements", ar: "احتياجات القوى العاملة العاجلة" })}
-                  </div>
-                  <p className="mt-1 text-[11px] text-ink-muted">
-                    {t({ en: "Open site trades & immediate WhatsApp mobilization", ar: "شواغر ميدانية فورية وتوظيف مباشر" })}
-                  </p>
-                </Link>
-                <Link
-                  href="/careers"
-                  onClick={() => setReqOpen(false)}
-                  className="block p-3 hover:bg-stone transition-colors border-t border-stone-line"
-                >
-                  <div className="text-xs font-bold text-navy">
-                    {t({ en: "Careers & Staff Openings", ar: "الوظائف الهندسية والإدارية" })}
-                  </div>
-                  <p className="mt-1 text-[11px] text-ink-muted">
-                    {t({ en: "Join engineers, QC, safety & site leadership teams", ar: "انضم لفرق الهندسة والجودة والسلامة" })}
-                  </p>
-                </Link>
-              </div>
-            )}
-          </div>
+            {t({ en: "Capabilities", ar: "القدرات" })}
+          </Link>
 
           <Link
             href="/insights"
@@ -187,7 +147,7 @@ export function Navbar() {
                 : "text-ink-muted hover:text-navy"
             }`}
           >
-            {t({ en: "Blog & Events", ar: "الأخبار والفعاليات" })}
+            {t({ en: "Insights", ar: "المقالات" })}
           </Link>
           <Link
             href="/contact"
@@ -251,10 +211,7 @@ export function Navbar() {
               { href: "/capabilities", label: { en: "Capabilities", ar: "القدرات الهندسية" } },
               { href: "/services", label: { en: "All Services (17 Divisions)", ar: "جميع الخدمات (17 قسماً)" } },
               { href: "/projects", label: { en: "Projects", ar: "المشاريع" } },
-              { href: "/requirements", label: { en: "Urgent Requirements", ar: "الاحتياجات العاجلة" } },
-              { href: "/careers", label: { en: "Careers", ar: "الوظائف" } },
-              { href: "/insights", label: { en: "Blog & Events", ar: "المقالات والفعاليات" } },
-              { href: "/complain", label: { en: "Submit a Complaint", ar: "تقديم شكوى" } },
+              { href: "/insights", label: { en: "Insights & Events", ar: "المقالات والفعاليات" } },
               { href: "/contact", label: { en: "Contact Us", ar: "اتصل بنا" } },
             ].map((item) => (
               <Link

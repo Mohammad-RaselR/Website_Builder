@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpRight, FileCheck2, Mail, MapPin, Phone, ShieldAlert } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, FileCheck2, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { SERVICE_PILLARS } from "@/data/services";
 import { useLanguage } from "@/lib/i18n";
@@ -53,16 +53,6 @@ export function Footer() {
                 {t({ en: "Credentials & CR", ar: "السجلات الرسمية" })}
               </button>
             </div>
-
-            <div>
-              <Link
-                href="/complain"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors"
-              >
-                <ShieldAlert className="h-3.5 w-3.5 text-crimson" />
-                {t({ en: "Worker & Client Complaint Portal (5 Languages)", ar: "بوابة الشكاوى للعملاء والعمال (5 لغات)" })}
-              </Link>
-            </div>
           </div>
 
           {/* Navigation Links */}
@@ -76,10 +66,9 @@ export function Footer() {
                   { href: "/about", label: { en: "About Us", ar: "عن المؤسسة" } },
                   { href: "/capabilities", label: { en: "Capabilities", ar: "القدرات الهندسية" } },
                   { href: "/projects", label: { en: "Projects", ar: "المشاريع" } },
-                  { href: "/requirements", label: { en: "Urgent Requirements", ar: "الاحتياجات العاجلة" } },
-                  { href: "/insights", label: { en: "Blog & Events", ar: "المقالات والفعاليات" } },
-                  { href: "/careers", label: { en: "Careers", ar: "الوظائف" } },
+                  { href: "/insights", label: { en: "Insights & Events", ar: "المقالات والفعاليات" } },
                   { href: "/contact", label: { en: "Contact", ar: "اتصل بنا" } },
+                  { href: "/rfq", label: { en: "Request RFQ", ar: "طلب عرض سعر" } },
                 ].map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className="hover:text-white transition-colors">

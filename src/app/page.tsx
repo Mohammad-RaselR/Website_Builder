@@ -13,20 +13,19 @@ import {
   Factory,
   Flame,
   HardHat,
-  Layers,
-  ShieldAlert,
+  Mail,
+  MessageCircle,
   ShieldCheck,
   Truck,
-  Users,
   Wrench,
   Zap,
   Calendar,
   MapPin,
+  ArrowDownToLine,
 } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { SERVICE_PILLARS, ALL_MAJOR_SERVICES } from "@/data/services";
 import { PROJECTS } from "@/data/projects";
-import { URGENT_REQUIREMENTS } from "@/data/requirements";
 import { ARTICLES, EVENTS } from "@/data/insights";
 import { useLanguage } from "@/lib/i18n";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
@@ -154,13 +153,14 @@ export default function HomePage() {
                   {t({ en: "Discover Our Capabilities", ar: "استكشف قدراتنا الهندسية" })}
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
-                <Link
-                  href="/complain"
+                <a
+                  href="/company-profile.pdf"
+                  download="AL-NASR-General-Contracting-Profile.pdf"
                   className="inline-flex items-center gap-2 border border-white/30 bg-white/10 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-navy transition-colors"
                 >
-                  <ShieldAlert className="h-4 w-4" />
-                  {t({ en: "Submit a Complaint", ar: "تقديم شكوى" })}
-                </Link>
+                  <ArrowDownToLine className="h-4 w-4" />
+                  {t({ en: "Company Profile (PDF)", ar: "الملف التعريفي (PDF)" })}
+                </a>
                 <Link
                   href="/rfq"
                   className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-sky-300 hover:text-white transition-colors"
@@ -230,34 +230,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. URGENT REQUIREMENTS TICKER */}
+      {/* 2. CAPABILITIES & SERVICE DIVISIONS TICKER */}
       <section className="relative overflow-hidden bg-navy text-white border-y border-navy-border">
         <div className="flex items-center">
           <Link
-            href="/requirements"
+            href="/services"
             className="shrink-0 z-10 flex items-center gap-2 bg-crimson px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark transition-colors"
           >
-            <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
             <span>
-              {URGENT_REQUIREMENTS.filter((r) => r.status === "urgent").length}{" "}
-              {t({ en: "Urgent Requirements", ar: "احتياجات عاجلة" })}
+              {t({ en: "17 Core Divisions", ar: "17 قسماً متخصصاً" })}
             </span>
           </Link>
           <div className="flex-1 overflow-hidden">
             <div className="animate-marquee py-3">
-              {[...URGENT_REQUIREMENTS, ...URGENT_REQUIREMENTS].map((req, idx) => (
+              {[...ALL_MAJOR_SERVICES, ...ALL_MAJOR_SERVICES].map((svc, idx) => (
                 <Link
-                  key={`${req.id}-${idx}`}
-                  href={`/requirements#${req.id}`}
+                  key={`${svc.id}-${idx}`}
+                  href={`/services/${svc.pillarSlug}`}
                   className="mx-6 inline-flex items-center gap-2.5 text-xs text-slate-200 hover:text-white transition-colors"
                 >
-                  <span className="font-bold text-white">{t(req.title)}</span>
+                  <span className="font-mono text-sky-300">{svc.number}</span>
+                  <span className="font-bold text-white">{t(svc.title)}</span>
                   <span className="text-white/30">·</span>
-                  <span className="font-mono text-sky-300">{req.positions} Nos.</span>
-                  <span className="text-white/30">·</span>
-                  <span className="font-mono">{t(req.rate)}</span>
-                  <span className="text-white/30">·</span>
-                  <span className="text-slate-400">{t(req.project)}</span>
+                  <span className="text-slate-400">{svc.category}</span>
                 </Link>
               ))}
             </div>
@@ -834,37 +829,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 13. CAREERS & URGENT MOBILIZATION SPOTLIGHT */}
+      {/* 13. OFFICIAL PROFILE BROCHURE & DIRECT COMMUNICATION */}
       <section className="py-16 lg:py-20 bg-white border-b border-stone-line">
         <div className="container-wide grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-crimson font-bold">
               <span className="h-2 w-2 rounded-full bg-crimson" />
-              {t({ en: "Hiring · Saudi Arabia Projects", ar: "توظيف · مشاريع المملكة العربية السعودية" })}
+              {t({ en: "Vendor Pre-Qualification & Direct Contact", ar: "ملف التأهيل والتواصل المباشر" })}
             </div>
             <h2 className="font-display text-3xl lg:text-4xl font-bold text-navy">
-              {t({ en: "Build with a safety-awarded industrial team.", ar: "اعمل مع فريق صناعي حائز على جوائز السلامة والجودة." })}
+              {t({ en: "Download our 31-page profile or connect directly.", ar: "حمّل الملف التعريفي الكامل أو تواصل معنا مباشرة." })}
             </h2>
             <p className="text-sm leading-relaxed text-ink-muted max-w-2xl">
               {t({
-                en: "All AL NASR employees receive GOSI registration, Workmen Compensation, and medical insurance accepted at approved Saudi hospitals. Explore open trade mobilizations and engineering roles.",
-                ar: "يحصل جميع موظفي النصر على تسجيل في التأمينات الاجتماعية، وتأمين إصابات العمل، وتأمين طبي في المستشفيات المعتمدة بالمملكة.",
+                en: "Review our full capability portfolio, ZATCA VAT certificate, Jazan Chamber membership, Saudi CR, and all 17 service divisions — then reach our team directly by WhatsApp, email, or phone.",
+                ar: "استعرض ملف قدراتنا الكامل وشهادة ضريبة القيمة المضافة والغرفة التجارية والسجل التجاري وجميع الـ 17 قسماً، ثم تواصل مع فريقنا فوراً عبر واتساب أو البريد الإلكتروني أو الهاتف.",
               })}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/requirements"
+              <a
+                href="/company-profile.pdf"
+                download="AL-NASR-General-Contracting-Profile.pdf"
                 className="inline-flex items-center gap-2 bg-navy px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-navy-mid transition-colors"
               >
-                {t({ en: "Urgent Trade Openings", ar: "الاحتياجات الميدانية العاجلة" })}
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/careers"
+                <ArrowDownToLine className="h-4 w-4" />
+                {t({ en: "Download Company Profile (PDF)", ar: "تنزيل الملف التعريفي (PDF)" })}
+              </a>
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-emerald-700 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-800 transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" />
+                {t({ en: "WhatsApp Direct", ar: "واتساب مباشر" })}
+              </a>
+              <a
+                href={`mailto:${COMPANY.email}`}
                 className="inline-flex items-center gap-2 border border-stone-line px-5 py-3 text-xs font-bold uppercase tracking-wider text-navy hover:bg-stone transition-colors"
               >
-                {t({ en: "Engineering & Staff Careers", ar: "وظائف المهندسين والإدارة" })}
-              </Link>
+                <Mail className="h-4 w-4" />
+                {t({ en: "Email Desk", ar: "البريد الإلكتروني" })}
+              </a>
             </div>
           </div>
 
@@ -880,7 +886,7 @@ export default function HomePage() {
               <div className="text-[11px] text-ink-muted">{t({ en: "GOSI & Medical", ar: "تأمينات وطبي" })}</div>
             </div>
             <div className="bg-stone-warm p-5 text-center">
-              <Users className="h-5 w-5 text-steel mx-auto mb-2" />
+              <MapPin className="h-5 w-5 text-steel mx-auto mb-2" />
               <div className="font-display text-xl font-extrabold text-navy">Al Jubail</div>
               <div className="text-[11px] text-ink-muted">{t({ en: "& KSA-Wide Sites", ar: "ومواقع المملكة" })}</div>
             </div>

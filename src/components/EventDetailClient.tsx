@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Calendar, CheckCircle2, MapPin } from "lucide-react";
+import { ArrowLeft, Calendar, CheckCircle2, Mail, MapPin, MessageCircle } from "lucide-react";
+import { COMPANY } from "@/data/company";
 import { EVENTS, type IndustryEvent } from "@/data/insights";
 import { useLanguage } from "@/lib/i18n";
 import { NewsletterBox } from "@/components/NewsletterBox";
@@ -12,26 +13,24 @@ export function EventDetailClient({ event }: { event: IndustryEvent }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [rsvpRef, setRsvpRef] = useState<string | null>(null);
+  const [sentMode, setSentMode] = useState<"email" | "whatsapp" | null>(null);
   const [err, setErr] = useState("");
 
   const more = EVENTS.filter((e) => e.slug !== event.slug);
 
-  const handleRsvp = (e: React.FormEvent) => {
-    e.preventDefault();
+  const dispatchRsvp = (channel: "email" | "whatsapp") => {
     if (!name.trim() || !email.trim()) {
       setErr(t({ en: "Please enter Name and Email.", ar: "يرجى إدخال الاسم والبريد." }));
       return;
     }
     setErr("");
-    const id = `AN-EVT-${Date.now().toString().slice(-5)}`;
-    try {
-      const prev = JSON.parse(localStorage.getItem("alnasr_event_rsvps") || "[]");
-      localStorage.setItem("alnasr_event_rsvps", JSON.stringify([...prev, { id, event: event.slug, name, email, company, at: new Date().toISOString() }]));
-    } catch {
-      // ignore
-    }
-    setRsvpRef(id);
+    const msg = `Meeting / Briefing Request: ${event.title.en}\nName: ${name}\nEmail: ${email}\nCompany: ${company || "N/A"}`;
+    const url =
+      channel === "email"
+        ? `mailto:${COMPANY.email}?subject=${encodeURIComponent(`Meeting Request: ${event.title.en}`)}&body=${encodeURIComponent(msg)}`
+        : `${COMPANY.whatsappUrl}?text=${encodeURIComponent(msg)}`;
+    window.open(url, channel === "whatsapp" ? "_blank" : "_self");
+    setSentMode(channel);
   };
 
   return (
@@ -75,16 +74,26 @@ export function EventDetailClient({ event }: { event: IndustryEvent }) {
               <h3 className="font-display text-xl font-bold text-navy">
                 {t({ en: "Request a Meeting / RSVP", ar: "طلب اجتماع / تأكيد حضور" })}
               </h3>
-              {rsvpRef ? (
+              {sentMode ? (
                 <div className="bg-emerald-50 border border-emerald-200 p-4 text-xs text-emerald-900 space-y-2">
                   <div className="font-bold flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                    {t({ en: "Registration Confirmed", ar: "تم تأكيد التسجيل" })}
+                    {sentMode === "email"
+                      ? t({ en: "Email Draft Opened", ar: "تم فتح البريد" })
+                      : t({ en: "WhatsApp Draft Opened", ar: "تم فتح واتساب" })}
                   </div>
-                  <div>Ref: <span className="font-mono font-bold">{rsvpRef}</span></div>
+                  <button type="button" onClick={() => setSentMode(null)} className="underline font-semibold">
+                    {t({ en: "Edit request", ar: "تعديل" })}
+                  </button>
                 </div>
               ) : (
-                <form onSubmit={handleRsvp} className="space-y-3 text-xs">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    dispatchRsvp("email");
+                  }}
+                  className="space-y-3 text-xs"
+                >
                   <input
                     type="text"
                     value={name}
@@ -107,9 +116,16 @@ export function EventDetailClient({ event }: { event: IndustryEvent }) {
                     className="w-full border border-stone-line px-3.5 py-2.5 text-navy focus:border-navy focus:outline-none"
                   />
                   {err && <p className="text-crimson font-semibold">{err}</p>}
-                  <button type="submit" className="w-full bg-crimson py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark">
-                    {t({ en: "Confirm Request", ar: "تأكيد الطلب" })}
-                  </button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="submit" className="inline-flex items-center justify-center gap-1.5 bg-crimson py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark">
+                      <Mail className="h-3.5 w-3.5" />
+                      {t({ en: "Email", ar: "بريد" })}
+                    </button>
+                    <button type="button" onClick={() => dispatchRsvp("whatsapp")} className="inline-flex items-center justify-center gap-1.5 bg-emerald-700 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-800">
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      {t({ en: "WhatsApp", ar: "واتساب" })}
+                    </button>
+                  </div>
                 </form>
               )}
             </div>

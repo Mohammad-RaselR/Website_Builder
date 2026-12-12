@@ -16,23 +16,24 @@ export default function ContactPage() {
   const [subject, setSubject] = useState("General Inquiry");
   const [message, setMessage] = useState("");
   const [err, setErr] = useState("");
-  const [ticket, setTicket] = useState<string | null>(null);
+  const [sentChannel, setSentChannel] = useState<"email" | "whatsapp" | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const buildBody = () =>
+    `Subject: ${subject}\nName: ${name}\nEmail: ${email}\nCompany: ${company || "N/A"}\nPhone: ${phone || "N/A"}\n\nMessage:\n${message}`;
+
+  const dispatchDirect = (channel: "email" | "whatsapp") => {
     if (!name.trim() || !email.trim() || !message.trim()) {
       setErr(t({ en: "Please enter Full name, Email, and Message.", ar: "يرجى إدخال الاسم الكامل والبريد والرسالة." }));
       return;
     }
     setErr("");
-    const id = `AN-MSG-${Date.now().toString().slice(-6)}`;
-    try {
-      const prev = JSON.parse(localStorage.getItem("alnasr_contacts") || "[]");
-      localStorage.setItem("alnasr_contacts", JSON.stringify([...prev, { id, name, email, company, phone, subject, message, at: new Date().toISOString() }]));
-    } catch {
-      // ignore
-    }
-    setTicket(id);
+    const body = buildBody();
+    const url =
+      channel === "email"
+        ? `mailto:${COMPANY.email}?subject=${encodeURIComponent(`${subject} — ${name}`)}&body=${encodeURIComponent(body)}`
+        : `${COMPANY.whatsappUrl}?text=${encodeURIComponent(body)}`;
+    window.open(url, channel === "whatsapp" ? "_blank" : "_self");
+    setSentChannel(channel);
   };
 
   return (
@@ -85,42 +86,52 @@ export default function ContactPage() {
               </p>
             </div>
 
-            {ticket ? (
+            {sentChannel ? (
               <div className="border border-emerald-200 bg-emerald-50 p-6 space-y-4 text-sm text-emerald-900">
                 <div className="flex items-center gap-2 font-bold text-base">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                  {t({ en: "Message Received", ar: "تم استلام رسالتك" })}
+                  {sentChannel === "email"
+                    ? t({ en: "Email Draft Opened", ar: "تم فتح رسالة البريد الإلكتروني" })
+                    : t({ en: "WhatsApp Message Opened", ar: "تم فتح محادثة واتساب" })}
                 </div>
-                <p className="text-xs">
-                  {t({ en: "Reference Number:", ar: "الرقم المرجعي:" })}{" "}
-                  <span className="font-mono font-bold">{ticket}</span>
+                <p className="text-xs leading-relaxed">
+                  {t({
+                    en: `Your inquiry has been pre-filled for ${COMPANY.email} / ${COMPANY.phoneDisplay}. Send it from your opened app, or use the quick links below.`,
+                    ar: `تم تجهيز رسالتك لإرسالها إلى ${COMPANY.email} أو ${COMPANY.phoneDisplay}. أكمل الإرسال من التطبيق أو اختر وسيلة بديلة أدناه.`,
+                  })}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <a
-                    href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`${subject} (${ticket})`)}&body=${encodeURIComponent(`Name: ${name}\nCompany: ${company}\nPhone: ${phone}\n\n${message}`)}`}
+                    href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`${subject} — ${name}`)}&body=${encodeURIComponent(buildBody())}`}
                     className="bg-navy px-4 py-2.5 text-xs font-bold text-white"
                   >
-                    {t({ en: "Send Copy via Email", ar: "إرسال نسخة بالبريد" })}
+                    {t({ en: "Open Email Again", ar: "فتح البريد مرة أخرى" })}
                   </a>
                   <a
-                    href={`${COMPANY.whatsappUrl}?text=${encodeURIComponent(`Message ${ticket} from ${name} (${company}): ${subject} - ${message}`)}`}
+                    href={`${COMPANY.whatsappUrl}?text=${encodeURIComponent(buildBody())}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white"
                   >
-                    {t({ en: "Forward via WhatsApp", ar: "إرسال عبر واتساب" })}
+                    {t({ en: "Open WhatsApp", ar: "فتح واتساب" })}
                   </a>
                   <button
                     type="button"
-                    onClick={() => setTicket(null)}
+                    onClick={() => setSentChannel(null)}
                     className="border border-emerald-700 px-4 py-2.5 text-xs font-bold"
                   >
-                    {t({ en: "Send Another", ar: "رسالة جديدة" })}
+                    {t({ en: "Edit Message", ar: "تعديل الرسالة" })}
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  dispatchDirect("email");
+                }}
+                className="space-y-4 text-xs"
+              >
                 <div className="grid sm:grid-cols-2 gap-4">
                   <input
                     type="text"
@@ -179,13 +190,23 @@ export default function ContactPage() {
                   className="w-full border border-stone-line px-4 py-3 text-navy focus:border-navy focus:outline-none"
                 />
                 {err && <p className="text-crimson font-semibold">{err}</p>}
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 bg-crimson px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark transition-colors"
-                >
-                  <Send className="h-3.5 w-3.5" />
-                  {t({ en: "Send Message", ar: "إرسال الرسالة" })}
-                </button>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 bg-crimson px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark transition-colors"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    {t({ en: "Send via Email", ar: "إرسال عبر البريد" })}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => dispatchDirect("whatsapp")}
+                    className="inline-flex items-center gap-2 bg-emerald-700 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-800 transition-colors"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    {t({ en: "Send via WhatsApp", ar: "إرسال عبر واتساب" })}
+                  </button>
+                </div>
               </form>
             )}
           </div>

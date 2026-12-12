@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, MapPin, Send } from "lucide-react";
+import { ArrowLeft, CheckCircle2, MapPin, MessageCircle, Send } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { COMPANY } from "@/data/company";
 import { useLanguage } from "@/lib/i18n";
@@ -17,27 +17,25 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
   const [phone, setPhone] = useState("");
   const [subject, setSubject] = useState("RFQ / Quote Request");
   const [message, setMessage] = useState("");
-  const [ticket, setTicket] = useState<string | null>(null);
+  const [sentMode, setSentMode] = useState<"email" | "whatsapp" | null>(null);
   const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const buildMsg = () =>
+    `Project Inquiry: ${project.title.en}\nType: ${subject}\nName: ${name}\nEmail: ${email}\nCompany: ${company || "N/A"}\nPhone: ${phone || "N/A"}\n\n${message}`;
+
+  const dispatchDirect = (channel: "email" | "whatsapp") => {
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError(t({ en: "Please complete Name, Email, and Message.", ar: "يرجى تعبئة الاسم والبريد والرسالة." }));
       return;
     }
     setError("");
-    const id = `AN-PRJ-${Date.now().toString().slice(-6)}`;
-    try {
-      const prev = JSON.parse(localStorage.getItem("alnasr_inquiries") || "[]");
-      localStorage.setItem(
-        "alnasr_inquiries",
-        JSON.stringify([...prev, { id, project: project.slug, name, email, company, phone, subject, message, at: new Date().toISOString() }])
-      );
-    } catch {
-      // ignore
-    }
-    setTicket(id);
+    const body = buildMsg();
+    const url =
+      channel === "email"
+        ? `mailto:${COMPANY.email}?subject=${encodeURIComponent(`Project Inquiry: ${project.title.en}`)}&body=${encodeURIComponent(body)}`
+        : `${COMPANY.whatsappUrl}?text=${encodeURIComponent(body)}`;
+    window.open(url, channel === "whatsapp" ? "_blank" : "_self");
+    setSentMode(channel);
   };
 
   return (
@@ -136,34 +134,52 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
                 </h2>
               </div>
 
-              {ticket ? (
+              {sentMode ? (
                 <div className="border border-emerald-200 bg-emerald-50 p-5 space-y-3 text-sm text-emerald-900">
                   <div className="font-bold flex items-center gap-2">
                     <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                    {t({ en: "Inquiry Recorded", ar: "تم تسجيل الاستفسار بنجاح" })}
+                    {sentMode === "email"
+                      ? t({ en: "Email Draft Opened", ar: "تم فتح مسودة البريد" })
+                      : t({ en: "WhatsApp Draft Opened", ar: "تم فتح واتساب" })}
                   </div>
                   <p className="text-xs">
-                    {t({ en: "Reference Code:", ar: "الرقم المرجعي:" })}{" "}
-                    <span className="font-mono font-bold">{ticket}</span>
+                    {t({
+                      en: `Complete sending in your opened app to reach ${COMPANY.email} / ${COMPANY.phoneDisplay}.`,
+                      ar: `أكمل الإرسال من التطبيق للوصول إلى ${COMPANY.email} أو ${COMPANY.phoneDisplay}.`,
+                    })}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-2">
                     <a
-                      href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Project Inquiry ${ticket}: ${project.title.en}`)}&body=${encodeURIComponent(`Name: ${name}\nCompany: ${company}\nPhone: ${phone}\n\n${message}`)}`}
+                      href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`Project Inquiry: ${project.title.en}`)}&body=${encodeURIComponent(buildMsg())}`}
                       className="bg-navy px-3 py-2 text-xs font-bold text-white"
                     >
-                      {t({ en: "Open in Email", ar: "إرسال بالبريد" })}
+                      {t({ en: "Open Email", ar: "فتح البريد" })}
+                    </a>
+                    <a
+                      href={`${COMPANY.whatsappUrl}?text=${encodeURIComponent(buildMsg())}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-emerald-700 px-3 py-2 text-xs font-bold text-white"
+                    >
+                      {t({ en: "Open WhatsApp", ar: "فتح واتساب" })}
                     </a>
                     <button
                       type="button"
-                      onClick={() => setTicket(null)}
+                      onClick={() => setSentMode(null)}
                       className="border border-emerald-700 px-3 py-2 text-xs font-bold"
                     >
-                      {t({ en: "New Inquiry", ar: "استفسار جديد" })}
+                      {t({ en: "Edit", ar: "تعديل" })}
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    dispatchDirect("email");
+                  }}
+                  className="space-y-3.5 text-xs"
+                >
                   <input
                     type="text"
                     value={name}
@@ -212,13 +228,23 @@ export function ProjectDetailClient({ project }: { project: ProjectItem }) {
                     className="w-full border border-stone-line px-3.5 py-2.5 text-navy focus:border-navy focus:outline-none"
                   />
                   {error && <p className="text-xs text-crimson font-semibold">{error}</p>}
-                  <button
-                    type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 bg-crimson px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark"
-                  >
-                    <Send className="h-3.5 w-3.5" />
-                    {t({ en: "Send Inquiry", ar: "إرسال الاستفسار" })}
-                  </button>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center justify-center gap-1.5 bg-crimson px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark"
+                    >
+                      <Send className="h-3.5 w-3.5" />
+                      {t({ en: "Email", ar: "إرسال بالبريد" })}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => dispatchDirect("whatsapp")}
+                      className="inline-flex items-center justify-center gap-1.5 bg-emerald-700 px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-800"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      {t({ en: "WhatsApp", ar: "واتساب" })}
+                    </button>
+                  </div>
                 </form>
               )}
             </div>

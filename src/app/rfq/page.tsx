@@ -23,7 +23,7 @@ function RfqFormInner() {
   const [budget, setBudget] = useState("Prefer not to say");
   const [scope, setScope] = useState("");
   const [err, setErr] = useState("");
-  const [rfqRef, setRfqRef] = useState<string | null>(null);
+  const [rfqSent, setRfqSent] = useState<"email" | "whatsapp" | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -35,32 +35,26 @@ function RfqFormInner() {
     }
   }, [params, scope]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const summaryText = `RFQ Request — AL NASR General Contracting\nCompany: ${company}\nContact: ${name} (${email} | ${phone})\nService: ${service}\nLocation: ${location}\nTimeline: ${timeline}\nBudget: ${budget}\nScope:\n${scope}`;
+
+  const dispatchRfq = (channel: "email" | "whatsapp") => {
     if (!name.trim() || !email.trim() || !company.trim() || !phone.trim() || !service || !location.trim() || !timeline || !scope.trim()) {
       setErr(
         t({
-          en: "Please complete all required (*) fields before submitting your RFQ.",
+          en: "Please complete all required (*) fields before sending your RFQ.",
           ar: "يرجى تعبئة جميع الحقول الإلزامية (*) قبل إرسال طلب عرض السعر.",
         })
       );
       return;
     }
     setErr("");
-    const id = `AN-RFQ-${Date.now().toString().slice(-6)}`;
-    try {
-      const prev = JSON.parse(localStorage.getItem("alnasr_rfqs") || "[]");
-      localStorage.setItem(
-        "alnasr_rfqs",
-        JSON.stringify([...prev, { id, name, email, company, phone, service, location, timeline, budget, scope, at: new Date().toISOString() }])
-      );
-    } catch {
-      // ignore
-    }
-    setRfqRef(id);
+    const url =
+      channel === "email"
+        ? `mailto:${COMPANY.email}?subject=${encodeURIComponent(`RFQ — ${service} (${company})`)}&body=${encodeURIComponent(summaryText)}`
+        : `${COMPANY.whatsappUrl}?text=${encodeURIComponent(summaryText)}`;
+    window.open(url, channel === "whatsapp" ? "_blank" : "_self");
+    setRfqSent(channel);
   };
-
-  const summaryText = `RFQ Reference: ${rfqRef}\nCompany: ${company}\nContact: ${name} (${email} | ${phone})\nService: ${service}\nLocation: ${location}\nTimeline: ${timeline}\nBudget: ${budget}\nScope:\n${scope}`;
 
   const copySummary = () => {
     navigator.clipboard.writeText(summaryText);
@@ -72,19 +66,19 @@ function RfqFormInner() {
     <section id="rfq-form" className="py-16 lg:py-24 bg-stone-warm border-b border-stone-line">
       <div className="container-wide grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-8 border border-stone-line bg-white p-7 sm:p-10">
-          {rfqRef ? (
+          {rfqSent ? (
             <div className="space-y-6">
               <div className="border border-emerald-200 bg-emerald-50 p-6 space-y-3 text-emerald-900">
                 <div className="flex items-center gap-2 font-bold text-lg">
                   <CheckCircle2 className="h-6 w-6 text-emerald-600" />
-                  {t({ en: "RFQ Submitted & Logged", ar: "تم تسجيل طلب عرض السعر بنجاح" })}
+                  {rfqSent === "email"
+                    ? t({ en: "RFQ Email Draft Prepared", ar: "تم تجهيز بريد طلب عرض السعر" })
+                    : t({ en: "RFQ WhatsApp Message Prepared", ar: "تم تجهيز رسالة واتساب لطلب عرض السعر" })}
                 </div>
                 <p className="text-xs">
-                  {t({ en: "Reference Code:", ar: "رقم الطلب المرجعي:" })}{" "}
-                  <span className="font-mono text-sm font-bold">{rfqRef}</span> —{" "}
                   {t({
-                    en: "Our Al Jubail commercial team responds within 1 business day. You may also send this RFQ pack directly via Email or WhatsApp below.",
-                    ar: "يتواصل فريقنا التجاري بالجبيل خلال يوم عمل واحد. كما يمكنك إرسال ملخص الطلب مباشرة بالبريد أو واتساب أدناه.",
+                    en: `Send the pre-filled message in your opened app to ${COMPANY.email} or ${COMPANY.phoneDisplay}. Our Al Jubail commercial team responds within 1 business day.`,
+                    ar: `أكمل إرسال الرسالة الجاهزة إلى ${COMPANY.email} أو ${COMPANY.phoneDisplay}. يتواصل فريقنا التجاري خلال يوم عمل واحد.`,
                   })}
                 </p>
               </div>
@@ -103,11 +97,11 @@ function RfqFormInner() {
                   {copied ? t({ en: "Copied", ar: "تم النسخ" }) : t({ en: "Copy Summary", ar: "نسخ الملخص" })}
                 </button>
                 <a
-                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`RFQ ${rfqRef} — ${service} (${company})`)}&body=${encodeURIComponent(summaryText)}`}
+                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`RFQ — ${service} (${company})`)}&body=${encodeURIComponent(summaryText)}`}
                   className="inline-flex items-center gap-2 bg-navy px-5 py-2.5 text-xs font-bold text-white"
                 >
                   <Mail className="h-4 w-4" />
-                  {t({ en: "Send via Email", ar: "إرسال بالبريد" })}
+                  {t({ en: "Open Email", ar: "فتح البريد" })}
                 </a>
                 <a
                   href={`${COMPANY.whatsappUrl}?text=${encodeURIComponent(summaryText)}`}
@@ -116,19 +110,25 @@ function RfqFormInner() {
                   className="inline-flex items-center gap-2 bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  {t({ en: "Send via WhatsApp", ar: "إرسال عبر واتساب" })}
+                  {t({ en: "Open WhatsApp", ar: "فتح واتساب" })}
                 </a>
                 <button
                   type="button"
-                  onClick={() => setRfqRef(null)}
+                  onClick={() => setRfqSent(null)}
                   className="border border-stone-line px-4 py-2.5 text-xs font-semibold text-ink-muted hover:text-navy"
                 >
-                  {t({ en: "Create Another RFQ", ar: "طلب جديد" })}
+                  {t({ en: "Edit RFQ", ar: "تعديل الطلب" })}
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-8 text-xs">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                dispatchRfq("email");
+              }}
+              className="space-y-8 text-xs"
+            >
               {/* 01 Contact */}
               <div className="space-y-4">
                 <div className="border-b border-stone-line pb-2 font-mono text-xs font-bold uppercase tracking-wider text-steel">
@@ -261,12 +261,23 @@ function RfqFormInner() {
                 <span className="text-[11px] text-ink-subtle">
                   {t({ en: "Information used strictly for quotation & pre-qualification.", ar: "تُستخدم بياناتكم حصراً لإعداد عرض السعر والتأهيل." })}
                 </span>
-                <button
-                  type="submit"
-                  className="bg-crimson px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark"
-                >
-                  {t({ en: "Submit RFQ", ar: "إرسال طلب عرض السعر" })}
-                </button>
+                <div className="flex flex-wrap gap-2.5">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 bg-crimson px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-crimson-dark"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    {t({ en: "Send RFQ via Email", ar: "إرسال الطلب بالبريد" })}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => dispatchRfq("whatsapp")}
+                    className="inline-flex items-center gap-2 bg-emerald-700 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-800"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    {t({ en: "Send via WhatsApp", ar: "إرسال عبر واتساب" })}
+                  </button>
+                </div>
               </div>
             </form>
           )}
